@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h3>Forecast de Caixa</h3>
+  <form method="get" class="filters">
+    <label>Início: <input type="date" name="start" value="{{ start }}" /></label>
+    <label>Fim: <input type="date" name="end" value="{{ end }}" /></label>
+    <label>Granularidade:
+      <select name="group">
+        <option value="day" {% if group=='day' %}selected{% endif %}>Dia</option>
+        <option value="week" {% if group=='week' %}selected{% endif %}>Semana</option>
+        <option value="month" {% if group=='month' %}selected{% endif %}>Mês</option>
+      </select>
+    </label>
+    <label><input type="checkbox" name="include_po" value="true" {% if include_po %}checked{% endif %}/> Projetar POs</label>
+    <button class="btn" type="submit">Atualizar</button>
+  </form>
+  <div style="margin-top: 16px;">
+    {{ plot_html | safe }}
+  </div>
+</div>
+{% endblock %}

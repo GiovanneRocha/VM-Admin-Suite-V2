@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title or 'VM Admin Suite' }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: {{ light_bg }}; }
+    header { background: {{ primary_color }}; color: white; padding: 14px 20px; }
+    main { padding: 16px 20px; }
+    .card { background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    .filters label { margin-right: 8px; }
+    .filters input, .filters select { margin-right: 16px; }
+    .btn { background: {{ secondary_color }}; color: #fff; padding: 8px 12px; border: 0; border-radius: 6px; cursor: pointer; }
+    .btn:hover { opacity: .9; }
+    footer { color:#777; padding: 12px 20px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>{{ company_name }} — Admin Suite</h2>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    © {{ company_name }} — Dashboard gerado pelo VM Admin Suite
+  </footer>
+</body>
+</html>
